@@ -15,9 +15,9 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=945e626f">
+<link rel="stylesheet" href="styles.css?v=3fbdc498">
 <script src="i18n.js?v=c9e727ff"></script>
-<script src="programs.js?v=1cae6786"></script>
+<script src="programs.js?v=e6311afa"></script>
 <script src="training.js?v=0e1a3a04"></script>
 <script src="lab3d.js?v=60046f87"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -99,6 +99,7 @@
     <p class="mono" data-i18n="pf.k">Our experience</p>
     <h2 data-i18n="pf.h">Where we've worked.</h2>
     <p class="lede" data-i18n="pf.p"></p>
+    <canvas id="work3d" aria-hidden="true"></canvas>
     <div class="wtrack" id="wtrack">
       <div class="tk-axis" aria-hidden="true"><span style="--x:0.0000">2020</span><span style="--x:0.1429">2021</span><span style="--x:0.2857">2022</span><span style="--x:0.4286">2023</span><span style="--x:0.5714">2024</span><span style="--x:0.7143">2025</span><span style="--x:0.8571">2026</span></div>
       <article class="tk-row now" style="--a:0.8929;--b:0.9914;--i:0">
@@ -206,7 +207,7 @@ const themeBtn = document.getElementById("theme");
 function setThemeLabel() { themeBtn.setAttribute("aria-label", T()[root.dataset.theme === "dark" ? "theme.dark" : "theme.light"]); }
 themeBtn.addEventListener("click", () => {
   const t = root.dataset.theme === "dark" ? "light" : "dark";
-  root.dataset.theme = t; localStorage.setItem("sa-theme", t); setThemeLabel(); paint3D(); wake(); mPaint(); window.__skRender && window.__skRender();
+  root.dataset.theme = t; localStorage.setItem("sa-theme", t); setThemeLabel(); paint3D(); wake(); mPaint(); wPaint && wPaint(); window.__skRender && window.__skRender();
 });
 
 /* =========== headline reveal =========== */
@@ -751,8 +752,70 @@ function mScroll() {
 mPaint();
 addEventListener("pointermove", mScroll, { passive: true });
 
+/* =========== work history in 3D: a desk model of the timeline. Bars drop in and stretch to their years as you scroll;
+   hovering a row in the timeline below lifts its bar. =========== */
+const wc = document.getElementById("work3d");
+const wr = L.setup(wc, wc.clientWidth, wc.clientHeight, { exposure: 1.1 });
+wr.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); wr.setSize(wc.clientWidth, wc.clientHeight);
+const ws = L.stage({ groundY: 0, shadowOpacity: 0.3, size: 6 });
+const wRim = new THREE.DirectionalLight(0x9fe8dc, 0); wRim.position.set(-5, 3, -6); ws.add(wRim);
+const wHemi = ws.children.find((o) => o.isHemisphereLight), wGround = ws.children.find((o) => o.isMesh);
+const desk = new THREE.Group(); ws.add(desk);
+const boardM = L.mat(0x1b2e2c, 0.7), laneM = L.mat(0x24403c, 0.8), tickM = L.mat(0x5d7a75, 0.6), barM = L.mat(0x2aa595, 0.32), barHiM = L.mat(0x5fe0cc, 0.3), pinM = L.mat(0xe9b04a, 0.35);
+const YRS = 7, X0 = -YRS / 2;
+const board = L.slab(YRS + 0.7, 3.2, 0.16, 0.24, 0x1b2e2c); board.material = boardM; board.receiveShadow = true; desk.add(board);
+const laneZ = [-1.05, -0.35, 0.35, 1.05];
+laneZ.forEach((z) => { const l = L.slab(YRS + 0.1, 0.44, 0.02, 0.2, 0x24403c); l.material = laneM; l.position.set(0, 0.16, z); l.receiveShadow = true; desk.add(l); });
+for (let i = 0; i <= YRS; i++) { const t = L.slab(0.035, 3.0, 0.025, 0.012, 0x5d7a75); t.material = tickM; t.position.set(X0 + i, 0.17, 0); desk.add(t); }
+const wBars = [...document.querySelectorAll("#wtrack .tk-row")].map((row, i) => {
+  const st = getComputedStyle(row), a = +st.getPropertyValue("--a"), b = +st.getPropertyValue("--b"), len = Math.max(0.3, (b - a) * YRS);
+  const m = L.slab(len, 0.38, 0.24, 0.12, 0x2aa595); m.geometry.translate(len / 2, 0, 0); m.material = barM; m.castShadow = true;
+  const g = new THREE.Group(); g.position.set(X0 + a * YRS, 0.18, laneZ[i]); g.add(m); desk.add(g);
+  let pin = null;
+  if (row.classList.contains("now")) { pin = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.5, 24), pinM); pin.position.set(len, 0.3, 0); pin.castShadow = true; g.add(pin); }
+  const bar = { g, m, pin, k: new Spring(reduce ? 1 : 0, 70, 0.9), lift: new Spring(0, 220, 0.75) };
+  if (fine) { row.addEventListener("pointerenter", () => { bar.lift.t = 1; wWake(); }); row.addEventListener("pointerleave", () => { bar.lift.t = 0; wWake(); }); }
+  return bar;
+});
+const wcam = new THREE.PerspectiveCamera(24, 1, 0.1, 60);
+const WY = { yaw: new Spring(-0.35, 50), pitch: new Spring(0, 50) };
+function wFit() {
+  const w = wc.clientWidth, h = wc.clientHeight; wr.setSize(w, h); wcam.aspect = w / h;
+  const d = Math.max(7.2, (YRS + 1.6) / (2 * Math.tan(THREE.MathUtils.degToRad(12)) * wcam.aspect));
+  wcam.position.set(0, d * 0.62, d * 0.8); wcam.lookAt(0, -0.1, 0.15); wcam.updateProjectionMatrix();
+}
+function wPaint() {
+  const dark = root.dataset.theme !== "light";
+  boardM.color.setHex(dark ? 0x1b2e2c : 0xf7f4ee); laneM.color.setHex(dark ? 0x24403c : 0xe6e1d6); tickM.color.setHex(dark ? 0x5d7a75 : 0xb9b2a4);
+  barM.color.setHex(dark ? 0x2aa595 : 0x0e4f4c); barHiM.color.setHex(dark ? 0x5fe0cc : 0x1f7a73);
+  wRim.intensity = dark ? 2 : 0; wHemi.intensity = dark ? 1.2 : 1.65; wGround.material.opacity = dark ? 0.4 : 0.14; wWake();
+}
+let wRun = false, wLast = 0;
+function wWake() { if (!wRun) { wRun = true; wLast = performance.now(); requestAnimationFrame(wFrame); } }
+function wFrame(now) {
+  const dt = Math.min(1 / 30, (now - wLast) / 1000); wLast = now;
+  const sp = [WY.yaw, WY.pitch, ...wBars.flatMap((b) => [b.k, b.lift])]; sp.forEach((x) => x.step(dt));
+  wBars.forEach((b) => {
+    const e = clamp(b.k.x), u = 1 - e;
+    b.g.visible = e > 0.03; b.g.scale.set(Math.max(0.001, e), 1, 1); b.g.position.y = 0.18 + u * 1.6 + b.lift.x * 0.32;
+    b.m.material = b.lift.x > 0.5 ? barHiM : barM;
+    if (b.pin) { b.pin.scale.set(1 / Math.max(0.001, e), 1, 1); b.pin.visible = e > 0.98; }
+  });
+  desk.rotation.set(WY.pitch.x, WY.yaw.x, 0); wr.render(ws, wcam);
+  if (sp.some((x) => x.busy)) requestAnimationFrame(wFrame); else wRun = false;
+}
+function wScroll() {
+  const r = wc.getBoundingClientRect(); if (r.top > innerHeight * 1.3 || r.bottom < -innerHeight) return;
+  const t = clamp((innerHeight - r.top) / (innerHeight * 0.85));
+  wBars.forEach((b, i) => { b.k.t = reduce ? 1 : clamp((t - 0.15 - i * 0.12) / 0.45); });
+  if (!reduce) { WY.yaw.t = mix(-0.35, 0.12, smooth(t)) + (fine ? (px - 0.5) * 0.3 : 0); WY.pitch.t = fine ? (py - 0.5) * 0.08 : 0; } else WY.yaw.t = -0.1;
+  wWake();
+}
+wFit(); wPaint();
+addEventListener("pointermove", wScroll, { passive: true });
+
 /* =========== smooth scroll: one loop drives everything =========== */
-function onScroll() { readScroll(); mScroll(); }
+function onScroll() { readScroll(); mScroll(); wScroll(); }
 if (!reduce && window.Lenis) {
   const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
   window.__lenis = lenis; root.style.scrollBehavior = "auto";
@@ -771,13 +834,14 @@ if (fine && !reduce) document.querySelectorAll(".btn").forEach((b) => {
 });
 
 /* =========== boot =========== */
-function boot() { layout(); first = true; readScroll(); mScroll(); }
-boot(); parts.forEach((p) => p.k.snap()); M.yaw.snap(); mFrame(performance.now());
+function boot() { layout(); first = true; readScroll(); mScroll(); wScroll(); }
+boot(); parts.forEach((p) => p.k.snap()); M.yaw.snap(); mFrame(performance.now()); wBars.forEach((b) => b.k.snap()); WY.yaw.snap(); wFrame(performance.now());
 document.fonts.ready.then(() => { boot(); stagger(); requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("intro-in"))); });
 [2, 1, 0].forEach((i, n) => setTimeout(() => { layers[i].drop.t = 0; wake(); }, reduce ? 0 : 250 + n * 130));
 addEventListener("resize", () => {
   renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix();
   mr.setSize(mc.clientWidth, mc.clientHeight); mcam.aspect = mc.clientWidth / mc.clientHeight; mcam.updateProjectionMatrix();
+  wFit(); wWake();
   skIcons.forEach((k) => { k.r.setSize(k.box.clientWidth, k.box.clientHeight); k.cam.aspect = k.box.clientWidth / k.box.clientHeight; k.cam.updateProjectionMatrix(); }); window.__skRender();
   boot();
 });
