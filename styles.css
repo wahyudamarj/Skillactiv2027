@@ -265,12 +265,46 @@ h1 em{font-style:normal;color:var(--accent);transition:color 400ms ease}
 }
 
 /* where we've worked: text cards, no company logos */
-.xgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:var(--max);margin:0 auto;text-align:left}
-.xcard{display:flex;flex-direction:column;gap:6px;padding:24px 26px;border-radius:24px}
-.xcard h4{font-weight:500;font-size:24px;letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+/* work history: a timeline board. Rows flip down like a departures board, then each bar grows across the shared year axis. */
+.wtrack{position:relative;max-width:var(--max);margin:0 auto;text-align:left;perspective:1600px;--col:clamp(250px,30%,350px);--gap:40px}
+.tk-axis{position:relative;height:30px;margin-left:calc(var(--col) + var(--gap));border-bottom:1px solid var(--line-hi)}
+.tk-axis span{position:absolute;left:calc(var(--x) * 100%);bottom:9px;padding-left:7px;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.tk-axis span::before{content:"";position:absolute;left:0;bottom:-9px;width:1px;height:12px;background:var(--line-hi)}
+.tk-row{display:grid;grid-template-columns:var(--col) 1fr;gap:var(--gap);padding:30px 0 32px;border-bottom:1px solid var(--line);transform-origin:50% 0;backface-visibility:hidden}
+.tk-id{display:flex;flex-direction:column;gap:6px}
 .xrole{font-size:15px;font-weight:500;color:var(--accent);white-space:pre-wrap}
-.xcard p{font-size:15px;line-height:1.55;color:var(--body);margin-top:4px}
-@media (max-width:820px){.xgrid{grid-template-columns:1fr;gap:12px}.xcard{padding:20px}}
+.tk-id h4{font-weight:500;font-size:26px;letter-spacing:-.025em;line-height:1.1;margin-top:4px}
+.tk-fig{display:flex;align-items:baseline;gap:10px;margin-top:14px}
+.tk-fig b{font-weight:500;font-size:46px;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.tk-fig b em{font-style:normal;color:var(--accent)}
+.tk-fig > span{font-size:15px;line-height:1.3;color:var(--muted)}
+.tk-body{display:flex;flex-direction:column;gap:20px;padding-top:6px}
+.tk-lane{position:relative;height:14px;border-radius:999px;
+  background:repeating-linear-gradient(90deg,var(--line-hi) 0 1px,transparent 1px calc(100% / 7)),color-mix(in srgb,var(--text) 4%,transparent)}
+.tk-bar{position:absolute;top:0;bottom:0;left:calc(var(--a) * 100%);width:calc((var(--b) - var(--a)) * 100%);min-width:14px;border-radius:999px;
+  background:var(--accent);box-shadow:0 0 26px -2px var(--glow);transform-origin:left center;transition:box-shadow 240ms ease}
+.tk-row.now .tk-bar::after{content:"";position:absolute;right:-1px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;border:2px solid var(--accent);animation:ping 1.8s var(--ease-out) infinite}
+.tk-body p{font-size:16px;line-height:1.6;color:var(--body);max-width:660px}
+/* entrance, only when JS arms it (never under reduced motion) */
+.wtrack.armed .tk-row{opacity:0;transform:rotateX(-72deg) translateY(-12px)}
+.wtrack.armed .tk-bar{transform:scaleX(0)}
+.wtrack.armed .tk-row.in{opacity:1;transform:none;transition:transform 950ms var(--ease-out) var(--d,0ms),opacity 420ms ease var(--d,0ms)}
+.wtrack.armed .tk-row.in .tk-bar{transform:none;transition:transform 1100ms var(--ease-out) calc(var(--d,0ms) + 380ms),box-shadow 240ms ease}
+.wtrack.armed .tk-row.in.done{transition:opacity 240ms ease}
+@media (hover:hover) and (pointer:fine){
+  .wtrack:has(.tk-row.done:hover) .tk-row.done:not(:hover){opacity:.42}
+  .tk-row.done:hover .tk-bar{box-shadow:0 0 0 4px var(--glow),0 0 34px var(--glow)}
+}
+@media (max-width:820px){
+  .wtrack{--gap:16px}
+  .tk-axis{display:none}
+  .tk-row{grid-template-columns:1fr;padding:24px 0 26px}
+  .tk-id h4{font-size:23px}
+  .tk-fig{margin-top:10px}.tk-fig b{font-size:38px}
+  .tk-body{gap:14px;padding-top:2px}
+  .tk-lane{height:10px}
+  .tk-body p{font-size:15px}
+}
 /* content we built: sample cards, play a preview on hover, open in the modal */
 .made{max-width:var(--max);margin:56px auto 16px;text-align:left}
 .made .progs-head{margin-top:0}
