@@ -22,12 +22,12 @@ All tokens live in `:root` at the top of `style.css`. There is one theme; pages 
 | `--primary-hover` | `#1F2FB0` | Button hover, active language underline, focus ring on light |
 | `--accent` | `#F0643C` | Persimmon: closing button and focus on dark. Not for text on light |
 | `--hl-1`, `--hl-2`, `--hl-3` | `#FFB394`, `#B9C2FF`, `#F5D76E` | Highlighter bars (peach in the hero; peach, periwinkle, butter in the Topics sentence) |
-| `--s-bg` | `#2B3FD6` | Services: felt models on cobalt, butter-yellow fabric tags `#FFD45C` |
+| `--s-bg` | `#1C2454` | Services: felt models on deep night blue, cream fabric tags `#EDE7DC`, persimmon ticks `#FF8A5C`. Bright cobalt over a whole section was too glaring |
 | `--x-bg` | `#15161C` | Experience rows, figures in `#FF8A5C` |
 | `--c-bg` | `#15161C` | Closing section with the 3D logo |
 | `--f-bg` | `#0F1015` | Footer |
 
-Felt models: soft persimmon `#FF8A5C`, butter `#FFD45C`, white, ink. 3D logo: cap `#FF8A5C`, side `#D9512A`.
+Felt models: periwinkle `#8C9AF0`, soft persimmon `#E8714C`, cream `#EDE7DC`, ink. 3D logo: cap `#FF8A5C`, side `#D9512A`.
 Hero sculpture (no panel, sits on the page): plinth and ring cobalt `#2B3FD6`, arch ink, ball `#E2532B`, capsule `#FFD45C`, cube `#D9512A`. Topic objects: ink, cobalt, `#D9512A`.
 
 ### Contrast (checked 2026-12-15)
@@ -42,13 +42,13 @@ Rule: text at least 4.5:1, and every line, dot, shape and 3D object at least 3:1
 | Link and section number `#2B3FD6` on page | 6.9 |
 | White on cobalt button / on hover | 7.3 / 9.5 |
 | Ink on peach, periwinkle, butter highlight | 10.6 / 10.4 / 13.4 |
-| White and `#DDE1FF` body on cobalt services | 7.3 / 5.7 |
-| Ink on butter tag; butter ticks on cobalt | 13.4 / 5.6 |
+| White and `#D5D9F0` body on night-blue services | 14.7 / 10.5 |
+| Ink on cream tag; persimmon ticks on night blue | 14.7 / 6.3 |
 | Experience body / meta / figures on ink | 13.5 / 7.4 / 7.8 |
 | Footer text / meta | 11.6 / 5.9 |
 | Hero pieces on page: cobalt / ink / ball / cube | 6.9 / 16.6 / 3.5 / 3.7 |
 | Capsule on cobalt plinth | 5.3 |
-| Felt `#FF8A5C` on cobalt services | 3.3 |
+| Felt periwinkle / persimmon / cream on night blue | 5.6 / 4.8 / 11.9 |
 | Logo cap `#FF8A5C` on ink close | 7.8 |
 | Timeline tray `#EDE7DC` on ink / cobalt bars on tray / persimmon bar `#D9512A` on tray | 14.7 / 6.1 / 3.3 |
 | Year labels `#A3A5AE` on ink | 7.4 |
@@ -58,14 +58,14 @@ Rule: text at least 4.5:1, and every line, dot, shape and 3D object at least 3:1
 - **Plus Jakarta Sans** variable (300–800) for everything (designed in Indonesia, by Tokotype). Headings SemiBold 600 with tight tracking (−0.04 to −0.045em); the approach statement Medium 500; body 400; UI 600. Weight 800 is no longer used: large and calm reads as more senior than heavy and loud.
 - Scale (desktop): 92 hero / 58 h2 / 48 statement and figures / 26 / 21 / 17 body / 14 meta. Body never below 16px, lines 56–70ch.
 - Numbers use tabular figures. Apostrophes are typographic (’).
-- Section labels: a two-digit index (01, 02 …) in cobalt (butter on the cobalt services, soft persimmon on ink) and the name in 14px 600. No uppercase eyebrows, no serif, no italics.
+- Section labels: a two-digit index (01, 02 …) in cobalt (soft persimmon on the night-blue services and on ink) and the name in 14px 600. No uppercase eyebrows, no serif, no italics.
 
 ## Spacing and layout
 
 - 8-based scale: 8, 16, 24, 32, 48, 64, 96, 144.
 - 12 columns, 24px gutter, 56px side margin (20px on phones), max content 1320px. Section padding 136px desktop, 88px phone.
 - Every section opens with the same **section head**: a 1px hairline, the numbered label in columns 1–3, the heading (and lede) in columns 4–12. On tablet and phone the label sits above the heading.
-- Rhythm: warm-white hero → statement → cobalt felt services → topics → warm-tint sessions wall → ink experience → samples → ink close with the 3D logo. Founder bios live on About, not Home.
+- Rhythm: warm-white hero → statement → night-blue felt services → topics → warm-tint sessions wall → ink experience → samples → ink close with the 3D logo. Founder bios live on About, not Home.
 
 ## Shape and depth
 
@@ -84,7 +84,7 @@ Rule: text at least 4.5:1, and every line, dot, shape and 3D object at least 3:1
 - **Experience timeline**: a felt tray with the years 2020–2026 along its front edge and one cobalt bar per workplace, sticky beside the entries. The entry in the middle of the screen gets a persimmon figure and its bar lifts and turns persimmon, with a small felt figure hopping onto it. On phones the tray sits above the entries.
 - **Programs**: rows with name, organizer, our part and years. With a mouse, the program photo follows the pointer and the row opens up a little; on touch screens the photo sits in the row.
 - **Highlighter**: peach (hero) or peach, periwinkle and butter (Topics) bar behind the lower half of key words, swiped in once.
-- **Fabric tag**: butter label with ink text and a dashed stitch line, names each felt model.
+- **Fabric tag**: cream label with ink text and a dashed stitch line, names each felt model.
 - **Rows** (experience, programs, service lists, topic lists): hairline-separated rows instead of cards.
 - **Footer**: brand with one line about the studio, "On this page" links, contact column, then a hairline and the copyright.
 

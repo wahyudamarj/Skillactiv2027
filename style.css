@@ -5,8 +5,8 @@
   --rule:rgba(21,22,28,.12); --rule-strong:rgba(21,22,28,.85);
   --primary:#2B3FD6; --on-primary:#FFFFFF; --primary-hover:#1F2FB0; --link:#2B3FD6;
   --accent:#F0643C; --hl-1:#FFB394; --hl-2:#B9C2FF; --hl-3:#F5D76E;
-  /* services (felt models on cobalt) */
-  --s-bg:#2B3FD6; --s-text:#FFFFFF; --s-body:#DDE1FF; --s-tag:#FFD45C; --s-on-tag:#15161C; --s-tick:#FFD45C;
+  /* services (felt models on deep night blue: calmer than cobalt over a large area) */
+  --s-bg:#1C2454; --s-text:#FFFFFF; --s-body:#D5D9F0; --s-tag:#EDE7DC; --s-on-tag:#15161C; --s-tick:#FF8A5C;
   /* experience (ink) */
   --x-bg:#15161C; --x-text:#FFFFFF; --x-body:#D9D9DE; --x-muted:#A3A5AE; --x-fig:#FF8A5C; --x-rule:rgba(255,255,255,.16);
   /* close and footer */
@@ -18,7 +18,7 @@
   --radius:12px;
   --shadow:0 0 0 1px rgba(21,22,28,.08), 0 24px 48px -32px rgba(21,22,28,.45);
   /* 3D (read by felt.js and logo3d.js) */
-  --felt-a:#FF8A5C; --felt-b:#FFD45C; --felt-c:#FFFFFF; --felt-d:#15161C; --felt-shadow:.4; --felt-light:dark;
+  --felt-a:#8C9AF0; --felt-b:#E8714C; --felt-c:#EDE7DC; --felt-d:#15161C; --felt-shadow:.4; --felt-light:dark;
   --logo-cap:#FF8A5C; --logo-side:#D9512A;
   /* hero sculpture (stage + pieces: plinth/ring, arch, ball, capsule, cube) and topic objects */
   --stage-bg:transparent; --stage-light:light; --o-1:#2B3FD6; --o-2:#15161C; --o-3:#E2532B; --o-4:#FFD45C; --o-5:#D9512A;
@@ -114,7 +114,7 @@ h3 { font-weight:600; font-size:21px; letter-spacing:-.02em; line-height:1.25; }
 .statement .w { opacity:.18; transition:opacity .25s; }
 .statement .w.on { opacity:1; }
 
-/* 3 services (felt models on cobalt) */
+/* 3 services (felt models on night blue) */
 .felt { background:var(--s-bg); color:var(--s-text); padding:var(--sec) 0; }
 .svc-grid { position:relative; display:grid; grid-template-columns:repeat(3, 1fr); gap:48px 40px; margin-top:56px; }
 #felt { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
