@@ -42,21 +42,19 @@
       } else {
         frame = '<div class="photo"><img src="' + s.photo + '" alt="" loading="lazy" style="object-position:' + (s.pos || "50% 50%") + '"></div>';
       }
-      return '<figure class="shot reveal' + (i === 0 ? " big" : "") + '">' + frame + "<figcaption>" +
+      return '<article class="slide">' + frame + '<div class="slide-txt">' +
         '<p class="meta">' + (s.year ? esc(s.year) + " · " : "") + esc(c.role) + "</p>" +
-        '<p class="who">' + esc(c.name) + '</p><p class="org">' + esc(c.org) + '</p><p class="say">' + esc(c.note) + "</p></figcaption></figure>";
+        '<h3 class="who">' + esc(c.name) + '</h3><p class="org">' + esc(c.org) + '</p><p class="say">' + esc(c.note) + "</p></div></article>";
     };
-    // left column: the featured video and every other session; right column: the rest
-    var left = [], right = [];
-    list.forEach(function (s, i) { (i === 0 || i === 3 ? left : right).push(item(s, i)); });
-    wall.innerHTML = '<div class="col">' + left.join("") + '</div><div class="col">' + right.join("") + "</div>";
+    wall.innerHTML = list.map(item).join("");
+    document.dispatchEvent(new Event("wall:ready"));
   }
 
   function renderPrograms() {
     var ul = document.getElementById("programs"), L = root.lang;
     ul.innerHTML = (window.PROGRAMS || []).map(function (p) {
       var c = p[L] || p.en;
-      return '<li class="reveal"><img src="' + p.photo + '" alt="" loading="lazy"><div><b>' + esc(c.name) + '</b><span class="meta">' + esc(c.where) + "</span></div>" +
+      return '<li class="reveal" data-photo="' + p.photo + '"><img src="' + p.photo + '" alt="" loading="lazy"><div><b>' + esc(c.name) + '</b><span class="meta">' + esc(c.where) + "</span></div>" +
         "<p>" + esc(c.note) + '</p><span class="yr">' + esc(p.year) + "</span></li>";
     }).join("");
   }

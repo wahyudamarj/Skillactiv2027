@@ -95,8 +95,9 @@ function onScroll() {
   const r = canvas.getBoundingClientRect(); if (r.top > innerHeight * 1.2) return;
   const t = clamp((innerHeight - r.top) / (r.height * 0.9 + innerHeight * 0.25));
   parts.forEach((p, i) => { p.k.t = reduce ? 1 : clamp((t - i * 0.1) / 0.6); });
-  if (reduce) M.yaw.t = -0.2;
-  else { M.yaw.t = mix(-0.6, 0.12, smooth(t)) + (fine ? (px - 0.5) * 0.45 : 0); M.pitch.t = 0.08 + (fine ? (py - 0.5) * 0.2 : 0); }
+  // it settles facing straight ahead, centred; the pointer only tilts it a touch
+  if (reduce) M.yaw.t = 0;
+  else { M.yaw.t = mix(-0.6, 0, smooth(t)) + (fine ? (px - 0.5) * 0.16 : 0); M.pitch.t = 0.06 + (fine ? (py - 0.5) * 0.1 : 0); }
   wake();
 }
 addEventListener("scroll", onScroll, { passive: true });
