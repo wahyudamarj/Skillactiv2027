@@ -1,20 +1,18 @@
-# Skillactiv website
+# Skillactiv website · Home v3
 
-Static site: plain HTML, CSS and JavaScript. No build step.
+Static prototype of the Skillactiv home page (theme: Biru Nusantara). No build step.
 
-## Publish on GitHub Pages
+Run it locally from this folder:
 
-1. Create a new repository and add everything in this folder at its root (`index.html` must sit at the top).
-2. Settings → Pages → Build and deployment → Deploy from a branch → `main` and `/ (root)` → Save.
-3. After about a minute the site is live at `https://<your-username>.github.io/<repo-name>/`.
+```bash
+python3 -m http.server 8010
+```
 
-The GitHub web uploader takes at most 100 files per upload, so add the site in the three parts from the `skillactiv-upload` folder, or use GitHub Desktop and add it all at once.
+Then open http://localhost:8010/.
 
-## Where to edit
-
-- Text in English and Indonesian: `i18n.js`
-
-- Dicoding programs we worked on (with our role): `programs.js` (photos in `photos/programs/`)
-- Training sessions: `training.js` (photos in `photos/training/`)
-- Look and layout: `styles.css`
-- Learning content samples: `samples/`
+- `index.html`, `style.css`: page and styles. Design tokens and rules are in `DESIGN.md`.
+- `copy.js`: all text in English and Indonesian.
+- `felt.js`, `logo3d.js`, `lab3d.js`: three.js felt models and the 3D SA logo.
+- `training.js`, `programs.js`, `links.js`: data for sessions, programs and contact links.
+- `samples/`: sample learning content linked from the page.
+- `shots/pilihan-tema/`: the theme comparison used to choose the direction.
